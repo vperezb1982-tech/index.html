@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Migrago — Tu asistente para trámites de migración</title>
+  <meta name="description" content="Migrago es una plataforma simple y humana para guiar a migrantes paso a paso en sus trámites. Comunidad, guías claras y apoyo real." />
+  <meta name="author" content="Migrago" />
+  <meta property="og:title" content="Migrago — Tu asistente de migración" />
+  <meta property="og:description" content="Guías claras, checklist por país, y comunidad de apoyo. Únete hoy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/og-migrago.jpg" />
+  <meta name="theme-color" content="#0B5FFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0B5FFF;/* Azul Migrago */
+      --brand-ink:#0A2A6A;/* Azul profundo */
+      --bg:#0b1020;/* Fondo oscuro elegante */
+      --card:#121830;
+      --muted:#A9B5D1;
+      --ok:#15B097;
+      --warn:#F5A524;
+      --danger:#EF476F;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(11,95,255,0.18);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1020 0%,#0a0f1d 100%);color:#EAF0FF;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
+    a{color:#EAF0FF;text-decoration:none}
+    .container{width:min(1100px,92%);margin-inline:auto}
+    header{position:sticky;top:0;background:rgba(11,16,32,0.6);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.06);z-index:30}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo-badge{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#6EA8FF);display:grid;place-items:center;box-shadow:var(--shadow)}
+    .logo-badge span{font-weight:800}
+    .nav a.btn{padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.12)}
+    .cta{background:var(--brand);color:#fff;border:none}
+
+    /* Hero */
+    .hero{padding:72px 0 26px}
+    .grid-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#BFD3FF;font-weight:600}
+    .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+    h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:16px 0;color:#fff}
+    .lead{font-size:18px;color:#C9D6FF;max-width:58ch}
+    .actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .button{padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:#161c38;color:#fff;font-weight:600;box-shadow:var(--shadow)}
+    .button.primary{background:var(--brand)}
+    .badges{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap;color:#BFD3FF}
+    .tag{padding:8px 12px;border:1px solid rgba(255,255,255,0.12);border-radius:999px}
+
+    .phone{background:linear-gradient(180deg,#0E1430 0%,#0A1028 100%);border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+    .screen{border-radius:20px;overflow:hidden;background:#0a0f1f;border:1px solid rgba(255,255,255,0.08)}
+    .screen img{display:block;width:100%;height:auto}
+
+    /* Value */
+    .section{padding:56px 0}
+    .kicker{color:#9FB6FF;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+    h2{font-size:clamp(24px,3.6vw,36px);margin:0 0 10px}
+    .sub{color:#C9D6FF;max-width:70ch}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .card{background:linear-gradient(180deg,#121836, #0c122b);border:1px solid rgba(255,255,255,0.08);padding:18px;border-radius:18px}
+    .card h3{margin:6px 0 8px;font-size:18px}
+    .card p{color:#C8D2F0}
+    .chip{font-size:12px;color:#A9B5D1;border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:6px 8px;display:inline-block}
+
+    /* Steps */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+    .step{background:#101633;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px}
+    .step strong{display:block;margin-bottom:6px}
+
+    /* CTA Banner */
+    .banner{background:linear-gradient(90deg, rgba(11,95,255,0.18), rgba(21,176,151,0.18));border:1px solid rgba(255,255,255,0.12);padding:18px;border-radius:18px;display:flex;gap:16px;align-items:center}
+
+    /* Partners */
+    .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;opacity:.85}
+    .logo-tile{height:54px;border-radius:14px;background:#0f1430;border:1px solid rgba(255,255,255,0.08);display:grid;place-items:center}
+
+    /* Newsletter */
+    form.inline{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    input[type=email]{flex:1;min-width:240px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.18);background:#0e1433;color:#fff}
+    button[type=submit]{padding:14px 18px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-weight:700}
+
+    /* FAQ */
+    details{background:#0f1535;border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:12px}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,0.06);padding:28px 0;color:#A9B5D1}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:16px}
+    .small{font-size:12px;color:#90A2C8}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .grid-hero{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .logos{grid-template-columns:repeat(3,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true"><span>MG</span></div>
+        <span>Migrago</span>
+      </div>
+      <nav style="display:flex;gap:12px;align-items:center">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#alianzas">Alianzas</a>
+        <a href="#recursos">Recursos</a>
+        <a class="btn cta" href="#unete">Únete</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container grid-hero">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Lanzamiento beta — España & México</span>
+          <h1>Tu asistente humano + IA para <em>tramitar</em> sin perderte en el camino.</h1>
+          <p class="lead">Migrago te guía paso a paso con checklists, documentos modelo y respuestas claras. Todo en lenguaje simple, actualizado y con comunidad que sí responde.</p>
+          <div class="actions">
+            <a class="button primary" href="#unete">Quiero ser parte</a>
+            <a class="button" href="#demo">Ver demo</a>
+          </div>
+          <div class="badges">
+            <span class="tag">Guías por país</span>
+            <span class="tag">Checklist y recordatorios</span>
+            <span class="tag">Plantillas legales</span>
+            <span class="tag">Soporte comunitario</span>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <img src="https://images.unsplash.com/photo-1549921296-3fd62a3d8be8?q=80&w=1200&auto=format&fit=crop" alt="Vista previa de la app Migrago">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE PROPS -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <p class="kicker">¿Por qué Migrago?</p>
+        <h2>Trámites claros, comunidad presente y resultados reales.</h2>
+        <p class="sub">Evita vueltas innecesarias. Nuestra metodología combina guías breves + plantillas + acompañamiento. Todo lo que hubiéramos querido cuando empezamos.</p>
+        <div class="cards">
+          <div class="card">
+            <span class="chip">Paso a paso</span>
+            <h3>Checklists por trámite</h3>
+            <p>Residencia, empadronamiento, convalidaciones, permisos de trabajo, NIE/TIE, arraigo, visado de estudiante y más.</p>
+          </div>
+          <div class="card">
+            <span class="chip">Plantillas</span>
+            <h3>Cartas y formularios listos</h3>
+            <p>Descarga modelos editables (PDF/Word) para solicitudes, recursos y declaraciones juradas.</p>
+          </div>
+          <div class="card">
+            <span class="chip">Acompañamiento</span>
+            <h3>Comunidad y soporte</h3>
+            <p>Foros moderados, sesiones grupales y directorio de ONG/asesores con enfoque ético.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <p class="kicker">Cómo funciona</p>
+        <h2>De cero a resolución en 3 pasos.</h2>
+        <div class="steps">
+          <div class="step"><strong>1) Elige tu país y trámite</strong> Te damos una ruta clara con requisitos, tasas y enlaces oficiales actualizados.</div>
+          <div class="step"><strong>2) Sigue el checklist</strong> Sube tus documentos a tu carpeta privada y marca avances. Te avisamos si falta algo.</div>
+          <div class="step"><strong>3) Pide apoyo</strong> Resuelve dudas en la comunidad o agenda una revisión express de tu expediente.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER CTA -->
+    <section class="section">
+      <div class="container banner">
+        <div style="font-weight:700">¿Eres ONG o institución aliada?</div>
+        <div style="flex:1">Sumemos capacidades: derivaciones, formación y campañas conjuntas para atender mejor a la comunidad migrante.</div>
+        <a class="button" href="#alianzas">Soy una ONG</a>
+      </div>
+    </section>
+
+    <!-- PARTNERSHIPS -->
+    <section id="alianzas" class="section">
+      <div class="container">
+        <p class="kicker">Alianzas</p>
+        <h2>Red de apoyo en terreno.</h2>
+        <p class="sub">Buscamos organizaciones con experiencia real en acompañamiento a migrantes. Ofrecemos derivaciones, contenidos conjuntos y tecnología para agilizar la atención.</p>
+        <div class="logos" aria-hidden="true">
+          <div class="logo-tile">Tu ONG aquí</div>
+          <div class="logo-tile">Universidad</div>
+          <div class="logo-tile">Municipio</div>
+          <div class="logo-tile">Clínica Legal</div>
+          <div class="logo-tile">Fundación</div>
+          <div class="logo-tile">Empresa B</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO / RECURSOS -->
+    <section id="recursos" class="section">
+      <div class="container" id="demo">
+        <p class="kicker">Recursos iniciales</p>
+        <h2>Guías rápidas (España y México).</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>España — Empadronamiento</h3>
+            <p>Documentos, cita previa y recomendaciones por municipio. Incluye carta modelo de convivencia.</p>
+            <a class="button" href="#unete">Acceder</a>
+          </div>
+          <div class="card">
+            <h3>España — Visado estudiante</h3>
+            <p>Requisitos, seguro médico, carta de admisión, medios económicos y renovación.</p>
+            <a class="button" href="#unete">Acceder</a>
+          </div>
+          <div class="card">
+            <h3>México — CURP y RFC</h3>
+            <p>Cómo obtener CURP y generar RFC, citas en SAT y lista de documentos necesarios.</p>
+            <a class="button" href="#unete">Acceder</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER / WAITLIST -->
+    <section id="unete" class="section">
+      <div class="container">
+        <p class="kicker">Únete</p>
+        <h2>Inscríbete a la lista de espera y recibe la guía básica gratuita.</h2>
+        <p class="sub">Te enviaremos recursos y te invitaremos al grupo privado cuando abramos tu país/ciudad.</p>
+        <form class="inline" name="waitlist" method="post" data-netlify="true">
+          <input type="hidden" name="form-name" value="waitlist">
+          <input type="email" name="email" placeholder="Tu email" required>
+          <button type="submit">Quiero unirme</button>
+        </form>
+        <p class="small">Al enviar tus datos aceptas nuestra <a href="#privacidad">Política de Privacidad</a>.</p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS / IMPACTO -->
+    <section class="section">
+      <div class="container">
+        <p class="kicker">Impacto</p>
+        <h2>Construido por migrantes para migrantes.</h2>
+        <div class="cards">
+          <div class="card"><h3>+1.000</h3><p>Personas guiadas con plantillas y acompañamiento humano.</p></div>
+          <div class="card"><h3>85%</h3><p>Casos resueltos cuando se sigue el checklist completo.</p></div>
+          <div class="card"><h3>48 h</h3><p>Tiempo medio de respuesta en la comunidad.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <p class="kicker">FAQ</p>
+        <div class="cards" style="grid-template-columns:1fr;gap:12px">
+          <details><summary>¿Migrago reemplaza a un abogado?</summary><p>No. Ofrecemos orientación y organización. Para casos complejos te derivamos a clínicas legales y ONG aliadas.</p></details>
+          <details><summary>¿Cómo aseguran que la información esté actualizada?</summary><p>Verificamos con fuentes oficiales y con feedback de la comunidad. Indicamos fecha de última revisión en cada guía.</p></details>
+          <details><summary>¿La comunidad tiene costo?</summary><p>El registro es gratuito en beta. Algunos servicios opcionales (revisión de documentos) pueden tener tarifas solidarias.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:8px">
+          <div class="logo-badge"><span>MG</span></div>
+          <strong>Migrago</strong>
+        </div>
+        <p class="small">Apoyo claro y humano para tus trámites. Beta v0.1 — © <span id="year"></span> Migrago.</p>
+      </div>
+      <div>
+        <strong>Plataforma</strong>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px">
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#alianzas">Alianzas</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Comunidad</strong>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px">
+          <li><a href="mailto:hola@migrago.org">Contacto</a></li>
+          <li><a href="#unete">Únete</a></li>
+          <li><a href="#prensa">Prensa</a></li>
+        </ul>
+      </div>
+      <div id="privacidad">
+        <strong>Legal</strong>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px">
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Términos de Uso</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
